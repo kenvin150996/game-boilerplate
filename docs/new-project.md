@@ -79,6 +79,14 @@ These are not in the term list, on purpose:
 - **Member status `SUSPENDED` / `suspended_until`.** Live foundation code (a database column and the admin API),
   although the moderation module that used it most is gone.
 
+### Tools a fork keeps
+
+- **The agent debug API** (`window.__agent`, `pnpm debug snapshot`, [docs/debug.md](debug.md)). It reads the render
+  contract and `ActionState`, not the demo's rules, so it works for your game as is. When your game adds state an
+  agent should see (a score, a round, an inventory), add it to `state()` in
+  `apps/web/src/features/agent-debug/agent-debug.ts` and bump `AGENT_API_VERSION` if a field changes meaning.
+  It is never in a production bundle; keep it that way (§8).
+
 ## 4. The demo game
 
 The demo is a top-down arena shooter. It exists to prove the engine and the netcode: keep what your game uses.
@@ -220,7 +228,7 @@ Keep them in the deploy's environment, never in the repository.
    by hand** (`workflow_dispatch`). Run both before the first deploy. Packages of a private repository are
    private: make them public or give the server a registry login.
 3. **Cloudflare Pages:** a new project (for example `my-game-web`), build command `bash scripts/build-pages.sh`,
-   output `apps/web/dist`.
+   output `apps/web/dist`. Do not set `VITE_AGENT_DEBUG` there: the script refuses it.
 4. **Dokploy:** one Compose service on your repository, with **one** of:
    - `docker-compose.prod.yml`: the stack with its own Postgres and Redis. Back up their volumes.
    - `docker-compose.prod-shared.yml`: a server that already runs them. Set `DATABASE_URL` (own database and

@@ -86,6 +86,10 @@ MOBILE_QUERY='renderer=3d&debug' pnpm --filter mobile sync
 Without it, a phone starts single-player with the 2D renderer. `renderer=3d` picks three.js, `online` opens the match
 lobby, and `debug` adds the probe the browser tests read. A sync without the variable clears it.
 
+`VITE_AGENT_DEBUG=1 pnpm --filter mobile sync` builds the agent debug API (`window.__agent`,
+[docs/debug.md](../../docs/debug.md)) into the app. On Android, open `chrome://inspect` with the emulator or a
+USB device attached and call it from the WebView's console; on iOS, Safari's Develop menu. Never ship that build.
+
 ## What differs from the web
 
 - **Tier B.** The app's local server sends no COOP/COEP headers, so the page has no `SharedArrayBuffer` and the engine

@@ -9,6 +9,7 @@ dispatched worker needs.
 - **Performance is the design goal**: budgets in §14 (client) and §16.6 (server). Zero allocation in hot loops (Rust and TS), no per-frame GC. Measuring happens in the final test tickets, not in implementation tasks.
 - Both renderers ship: `renderer-pixi` (2D) and `renderer-three` (3D) read the same render contract. `pnpm gen renderer --keep 2d|3d` removes the other one.
 - Demo game: top-down arena, 8 players @ 60 Hz, input relay + rollback netcode (§16.2), plus up to 50k decorative entities for render stress. ECS: hand-written SoA.
+- Client change you can see (HUD, controls, boot, a renderer)? Check it with `pnpm debug snapshot` against `pnpm --filter web dev` ([docs/debug.md](debug.md)): one page load, not a test suite. Put the summary in the PR body, and look at `screenshot.png` before you claim it renders.
 - Node: `nvm use` (.nvmrc) and the pnpm version the repo pins. Containers: Podman locally (named volumes only).
 - Deliverable: commits on your branch (based on latest origin/main), pushed, and a PR to `main` (`gh pr create`, body lists evidence). Do not merge; the coordinator merges.
 - Report with worker_done: what was built, commands run and their results, known gaps. Keep it short.

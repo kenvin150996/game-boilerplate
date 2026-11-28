@@ -62,3 +62,24 @@ All results are plain JSON. `version` changes on a breaking change.
 
 Logs are captured from the moment the module loads, a few milliseconds after the page script starts, and stay
 across an online engine reboot.
+
+## Adding to it
+
+- **New state:** add the field to `AgentState` and `state()` in `apps/web/src/features/agent-debug/agent-debug.ts`.
+  Read frame data through the `@repo/contract` views (`FrameView.player`, `pose`, `statsHeadWord`), as the HUD
+  does. Bump `AGENT_API_VERSION` only when an existing field changes or goes away.
+- **New log source:** call `push(level, src, msg)` from a hook that boot calls, as `onFatal` and `onNet` do, and add
+  the `src` name to `LogEntry`.
+- **New input:** go through `engine.input.state` (`ActionState`). Writing commands into the sim directly would skip
+  the path real players use and hide input bugs.
+- Keep it out of hot paths. If something has to run every frame, it does not belong here: use `?debug` and the
+  HUD's F3 panel.
+
+## Planned
+
+| Part            | What                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Server          | a trace id from the page through the API and the game server; a log ring and `/debug/logs?trace=`, `/debug/rooms` behind the Cargo feature `agent-debug`, refused with `APP_ENV=production` |
+| Desync          | dump both sides' state at a hash mismatch, and `rb_bin_cli debug diff` to compare them         |
+| Devices         | `pnpm debug android`: the snapshot over `adb forward` and the WebView's DevTools protocol      |
+

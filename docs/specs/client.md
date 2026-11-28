@@ -1549,6 +1549,8 @@ apps/web/src/app/config.ts               SimConfig defaults (seed from query or 
 apps/web/src/features/arena-camera/follow-camera.ts   FollowCamera: smooth follow of own interpolated pose
 apps/web/src/features/controls/bindings.ts + controls.ts
 apps/web/src/features/hud/*              §11
+apps/web/src/features/agent-debug/agent-debug.ts  window.__agent (docs/debug.md); imported by start.ts only in dev or
+                                         with VITE_AGENT_DEBUG=1, so a production bundle has none of it
 ```
 
 `onFrame(ctx)` in `start.ts`, in order: read own pose from `ctx.pair` (prev/curr pose of slot `localPlayer`,
